@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Adventure! 🌟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 2.5em;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 0 #ffd93d;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 1.8em;
+            }
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffd93d 0%, #ffaa00 100%);
+            padding: 15px;
+            border-radius: 15px;
+            gap: 10px;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.9em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .score-value {
+            font-size: 1.8em;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .score-label {
+                font-size: 0.7em;
+            }
+            
+            .score-value {
+                font-size: 1.3em;
+            }
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.2em;
+            }
+        }
+
+        .word-display {
+            font-size: 2em;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #ffd93d;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 600px) {
+            .word-display {
+                font-size: 1.5em;
+                margin: 15px 0;
+            }
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.1em;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: normal;
+            font-family: inherit;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .option-btn {
+                padding: 15px;
+                font-size: 1em;
+            }
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .video-section {
+            text-align: center;
+        }
+
+        .reward-title {
+            font-size: 2em;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .reward-title {
+                font-size: 1.5em;
+            }
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.78%; /* 9:16 for shorts */
+            height: 0;
+            overflow: hidden;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .timer {
+            font-size: 2em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.3em;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .continue-btn {
+                padding: 15px 25px;
+                font-size: 1.1em;
+            }
+        }
+
+        .stars {
+            font-size: 2.5em;
+            margin: 15px 0;
+        }
+
+        .feedback {
+            font-size: 1.6em;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .stars {
+                font-size: 2em;
+            }
+            
+            .feedback {
+                font-size: 1.3em;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .menu-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .menu-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .menu-option {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            font-weight: bold;
+            font-family: inherit;
+            display: block;
+        }
+
+        .close-menu {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .level-select {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .level-btn {
+            background: linear-gradient(135deg, #ffd93d 0%, #ffaa00 100%);
+            color: #333;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .menu-btn {
+                padding: 8px 15px;
+                font-size: 1em;
+                top: 10px;
+                right: 10px;
+            }
+
+            .menu-content {
+                padding: 20px;
+            }
+
+            .menu-title {
+                font-size: 1.5em;
+            }
+
+            .menu-option {
+                padding: 12px;
+                font-size: 1em;
+            }
+
+            .level-btn {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <button class="menu-btn hidden" id="menuBtn">☰ Menu</button>
+        
+        <div class="header">
+            <h1 class="title">Reading Adventure! 🚀</h1>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">⭐ Stars</div>
+                <div class="score-value" id="stars">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">🎬 Videos</div>
+                <div class="score-value" id="videos-earned">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">📚 Level</div>
+                <div class="score-value" id="level">1</div>
+            </div>
+        </div>
+
+        <div id="quiz-section" class="quiz-section">
+            <div class="question" id="question">Loading...</div>
+            <div class="word-display" id="word-display">🎮</div>
+            <div class="options" id="options"></div>
+            <div class="feedback hidden" id="feedback"></div>
+        </div>
+
+        <div id="video-section" class="video-section hidden">
+            <h2 class="reward-title">🎉 Amazing! Here's your reward! 🎉</h2>
+            <div class="stars">⭐⭐⭐</div>
+            <div class="video-container" id="video-container"></div>
+            <div class="timer" id="timer">⏱️ 2:00</div>
+            <button class="continue-btn" id="continue-btn">Keep Learning! 🚀</button>
+        </div>
+    </div>
+
+    <div id="menu-overlay" class="menu-overlay hidden">
+        <div class="menu-content">
+            <h2 class="menu-title">📚 Game Menu</h2>
+            <button class="menu-option" id="restartBtn">🔄 Start from Beginning</button>
+            <button class="menu-option" id="levelPickerBtn">🎯 Pick a Level</button>
+            <button class="menu-option close-menu" id="closeMenuBtn">❌ Close Menu</button>
+        </div>
+    </div>
+
+    <div id="level-picker" class="menu-overlay hidden">
+        <div class="menu-content">
+            <h2 class="menu-title">Choose Your Level</h2>
+            <div class="level-select" id="level-select"></div>
+            <button class="menu-option close-menu" id="closeLevelPickerBtn">❌ Back</button>
+        </div>
+    </div>
+
+    <script>
+        let stars = 0;
+        let videosEarned = 0;
+        let level = 1;
+        let questionsAnswered = 0;
+
+        // Popular YouTube Shorts - these change frequently, you may need to update these IDs
+        // To find shorts: go to youtube.com/shorts, click on a short, copy the ID from URL
+        const youtubeShorts = [
+            'ZdsAIWKquQg',
+            '5Yq_X2fhMdU',
+            'bgHiNV8zlYA',
+            'X3paOmcrTjQ',
+            'nDq6TstdEi8',
+            'f02mOEt11OQ',
+            'oyEuk8j8imI',
+            'DWcJFNfaw9c',
+            '1Roy4o4WO_w',
+            'F7aYV01J78o'
+        ];
+
+        // Reading comprehension questions - paragraph style
+        const questions = [
+            {
+                story: "The big brown dog ran to the park. He played with a red ball. Then he ate his lunch under a tree.",
+                question: "What did the dog do?",
+                options: [
+                    "He ran to the park, played with a red ball, and ate lunch under a tree.",
+                    "He stayed home and slept all day on his bed.",
+                    "He went to school and learned to read books.",
+                    "He swam in the ocean and caught some fish."
+                ],
+                correct: 0
+            },
+            {
+                story: "My mom makes the best pancakes. She adds chocolate chips and bananas. We eat them with syrup every Sunday morning.",
+                question: "When do they eat pancakes?",
+                options: [
+                    "They eat them on Monday after school.",
+                    "They eat them every Sunday morning with syrup.",
+                    "They never eat pancakes at home.",
+                    "They only eat them at restaurants on Friday."
+                ],
+                correct: 1
+            },
+            {
+                story: "The little girl found a kitten in her backyard. It was orange with white stripes. She gave it milk and a warm blanket.",
+                question: "What did the girl find?",
+                options: [
+                    "She found a puppy that was black and white.",
+                    "She found a bird with blue and yellow feathers.",
+                    "She found an orange kitten with white stripes.",
+                    "She found a turtle hiding under some rocks."
+                ],
+                correct: 2
+            },
+            {
+                story: "Tom loves to read books before bed. His favorite book is about dinosaurs. He reads it every night and dreams about T-Rex.",
+                question: "What does Tom do before bed?",
+                options: [
+                    "He plays video games and watches TV shows.",
+                    "He reads books, especially one about dinosaurs.",
+                    "He does his homework and cleans his room.",
+                    "He calls his friends on the phone."
+                ],
+                correct: 1
+            },
+            {
+                story: "The sun was very hot today. Sarah put on sunscreen and her big hat. She played in the sprinkler to stay cool.",
+                question: "How did Sarah stay cool?",
+                options: [
+                    "She stayed inside and turned on the heater.",
+                    "She wore a warm jacket and drank hot chocolate.",
+                    "She put on sunscreen, wore a big hat, and played in the sprinkler.",
+                    "She went to the snow and built a snowman."
+                ],
+                correct: 2
+            },
+            {
+                story: "Jake's birthday party was so fun! He had a big cake with seven candles. All his friends sang happy birthday and gave him presents.",
+                question: "How old is Jake?",
+                options: [
+                    "Jake is seven years old because he had seven candles.",
+                    "Jake is ten years old and in fifth grade.",
+                    "Jake is five years old and just started school.",
+                    "Jake is twelve years old and plays basketball."
+                ],
+                correct: 0
+            },
+            {
+                story: "The library is Emma's favorite place. She checks out five books every week. Her favorite books are about magic and wizards.",
+                question: "What kind of books does Emma like?",
+                options: [
+                    "She likes books about cars and trucks.",
+                    "She likes books about cooking and recipes.",
+                    "She likes books about magic and wizards.",
+                    "She likes books about sports and soccer."
+                ],
+                correct: 2
+            },
+            {
+                story: "Dad took us fishing at the lake. We caught three fish and saw a turtle. We had sandwiches for lunch by the water.",
+                question: "Where did they go?",
+                options: [
+                    "They went to the lake to fish and saw a turtle.",
+                    "They went to the zoo and looked at elephants.",
+                    "They went to the beach and swam in the ocean.",
+                    "They went to a restaurant and ate pizza."
+                ],
+                correct: 0
+            },
+            {
+                story: "Maria planted tomato seeds in her garden. She watered them every day. After two months, she picked red tomatoes for dinner.",
+                question: "What did Maria grow?",
+                options: [
+                    "She grew carrots and lettuce in her garden.",
+                    "She grew red tomatoes that she picked for dinner.",
+                    "She grew sunflowers that were very tall and yellow.",
+                    "She grew apples on a big tree in the backyard."
+                ],
+                correct: 1
+            },
+            {
+                story: "The train was late this morning. Everyone waited on the platform. When it finally arrived, people rushed to get on.",
+                question: "What happened this morning?",
+                options: [
+                    "The bus came early and everyone was happy.",
+                    "The train was late and people waited, then rushed to get on.",
+                    "The airplane took off on time without any problems.",
+                    "Everyone walked to work because cars were broken."
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = null;
+        let usedQuestions = [];
+
+        function generateQuestion() {
+            try {
+                // Get a random question that hasn't been used recently
+                if (usedQuestions.length >= questions.length) {
+                    usedQuestions = []; // Reset if we've used all questions
+                }
+                
+                let availableQuestions = questions.filter((q, index) => !usedQuestions.includes(index));
+                let randomIndex = Math.floor(Math.random() * availableQuestions.length);
+                currentQuestion = availableQuestions[randomIndex];
+                
+                // Track that we used this question
+                let actualIndex = questions.indexOf(currentQuestion);
+                usedQuestions.push(actualIndex);
+
+                // Display the story
+                document.getElementById('word-display').textContent = currentQuestion.story;
+                
+                // Display the question
+                document.getElementById('question').textContent = currentQuestion.question;
+                
+                // Create options
+                createOptions(currentQuestion.options, currentQuestion.correct);
+                
+                document.getElementById('menuBtn').classList.remove('hidden');
+            } catch (e) {
+                console.error('Error generating question:', e);
+            }
+        }
+
+        function createOptions(options, correctIndex) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.addEventListener('click', function() {
+                    checkAnswer(index, correctIndex, button);
+                });
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selected, correct, button) {
+            try {
+                const allButtons = document.querySelectorAll('.option-btn');
+                allButtons.forEach(btn => btn.disabled = true);
+
+                if (selected === correct) {
+                    button.classList.add('correct');
+                    stars += 10;
+                    questionsAnswered++;
+                    
+                    const feedback = document.getElementById('feedback');
+                    feedback.textContent = '🎉 Perfect! Great reading!';
+                    feedback.style.color = '#11998e';
+                    feedback.classList.remove('hidden');
+
+                    updateScoreboard();
+
+                    setTimeout(() => {
+                        feedback.classList.add('hidden');
+                        if (questionsAnswered % 3 === 0) {
+                            showVideoReward();
+                        } else {
+                            generateQuestion();
+                        }
+                    }, 1500);
+                } else {
+                    button.classList.add('wrong');
+                    
+                    const feedback = document.getElementById('feedback');
+                    feedback.textContent = '💪 Try again! Read carefully!';
+                    feedback.style.color = '#ff6b6b';
+                    feedback.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        button.classList.remove('wrong');
+                        button.disabled = false;
+                        feedback.classList.add('hidden');
+                        allButtons.forEach(btn => {
+                            if (!btn.classList.contains('wrong')) {
+                                btn.disabled = false;
+                            }
+                        });
+                    }, 1000);
+                }
+            } catch (e) {
+                console.error('Error in checkAnswer:', e);
+            }
+        }
+
+        function showVideoReward() {
+            try {
+                videosEarned++;
+                updateScoreboard();
+
+                document.getElementById('quiz-section').classList.add('hidden');
+                document.getElementById('video-section').classList.remove('hidden');
+
+                const randomShort = youtubeShorts[Math.floor(Math.random() * youtubeShorts.length)];
+                const videoContainer = document.getElementById('video-container');
+                
+                // YouTube Shorts embed
+                videoContainer.innerHTML = `
+                    <iframe 
+                        src="https://www.youtube.com/embed/${randomShort}?autoplay=1&controls=1&rel=0" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                    </iframe>
+                `;
+
+                let timeLeft = 120; // 2 minutes
+                const timerElement = document.getElementById('timer');
+                
+                function formatTime(seconds) {
+                    const mins = Math.floor(seconds / 60);
+                    const secs = seconds % 60;
+                    return `${mins}:${secs.toString().padStart(2, '0')}`;
+                }
+                
+                timerElement.textContent = `⏱️ ${formatTime(timeLeft)}`;
+                
+                const timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerElement.textContent = `⏱️ ${formatTime(timeLeft)}`;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        videoContainer.innerHTML = '';
+                        document.getElementById('video-section').classList.add('hidden');
+                        document.getElementById('quiz-section').classList.remove('hidden');
+                        generateQuestion();
+                    }
+                }, 1000);
+
+                document.getElementById('continue-btn').onclick = () => {
+                    clearInterval(timerInterval);
+                    videoContainer.innerHTML = '';
+                    document.getElementById('video-section').classList.add('hidden');
+                    document.getElementById('quiz-section').classList.remove('hidden');
+                    generateQuestion();
+                };
+            } catch (e) {
+                console.error('Error showing video reward:', e);
+            }
+        }
+
+        function updateScoreboard() {
+            document.getElementById('stars').textContent = stars;
+            document.getElementById('videos-earned').textContent = videosEarned;
+            document.getElementById('level').textContent = level;
+        }
+
+        // Menu event listeners
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('menu-overlay').classList.remove('hidden');
+        });
+
+        document.getElementById('closeMenuBtn').addEventListener('click', () => {
+            document.getElementById('menu-overlay').classList.add('hidden');
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            stars = 0;
+            videosEarned = 0;
+            level = 1;
+            questionsAnswered = 0;
+            usedQuestions = [];
+            updateScoreboard();
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('video-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            generateQuestion();
+        });
+
+        document.getElementById('levelPickerBtn').addEventListener('click', () => {
+            const levelSelect = document.getElementById('level-select');
+            levelSelect.innerHTML = '';
+            
+            for (let i = 1; i <= 10; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'level-btn';
+                btn.textContent = `Level ${i}`;
+                btn.addEventListener('click', function() {
+                    level = i;
+                    questionsAnswered = (i - 1) * 9;
+                    updateScoreboard();
+                    document.getElementById('level-picker').classList.add('hidden');
+                    document.getElementById('video-section').classList.add('hidden');
+                    document.getElementById('quiz-section').classList.remove('hidden');
+                    generateQuestion();
+                });
+                levelSelect.appendChild(btn);
+            }
+            
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('level-picker').classList.remove('hidden');
+        });
+
+        document.getElementById('closeLevelPickerBtn').addEventListener('click', () => {
+            document.getElementById('level-picker').classList.add('hidden');
+        });
+
+        // Start game
+        generateQuestion();
+    </script>
+</body>
+</html>
